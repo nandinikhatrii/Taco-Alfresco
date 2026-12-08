@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taco Alfresco — Mexican Kitchen &amp; Open-Air Cafe | Viman Nagar, Pune</title>
+
+  <!-- Google Fonts: UnifrakturMaguntia, Archivo Black, Fraunces, Playfair Display, Syne & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,600&family=Playfair+Display:ital,wght@0,700;1,600;1,700;1,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&family=UnifrakturMaguntia&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF6F0',
+            masa: '#F2EAE0',
+            blush: '#FCE4E6',
+            charcoal: '#1C1917',
+            terracotta: '#D94E28',
+            crimson: '#E62328',
+            cilantro: '#3B7A57',
+            marigold: '#FFD60A',
+          },
+          fontFamily: {
+            display: ['Fraunces', 'serif'],
+            block: ['Archivo Black', 'sans-serif'],
+            blackletter: ['UnifrakturMaguntia', 'serif'],
+            script: ['Playfair Display', 'serif'],
+            syne: ['Syne', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="styles.css?v=3" />
+</head>
+<body class="antialiased selection:bg-crimson selection:text-white">
+
+  <!-- Custom Red Chili Pepper SVG Cursor -->
+  <div id="chili-cursor" aria-hidden="true">
+    <div id="chili-cursor-inner">
+      <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Curved Green Stem (Pointer Tip at top-left) -->
+        <path d="M9.5 9.5C7.2 7.2 4.5 6.8 2.8 7.5C3.4 5.5 5.6 4.2 8.2 5.2C9.6 5.7 10.6 7.1 11.4 8.5" stroke="#2C5E42" stroke-width="2.5" stroke-linecap="round"/>
+        <!-- Calyx Leaf Crown -->
+        <path d="M8.8 11.8C8.2 9.8 9.8 8.2 11.8 8.8L13.4 10.4L10.4 13.4L8.8 11.8Z" fill="#3B7A57"/>
+        <!-- Glossy Red Chili Pepper Body -->
+        <path d="M10.4 13.4C13.4 10.4 19.2 12.2 24.4 17.4C29.2 22.2 31.8 27.6 32.6 31.6C32.8 32.5 32.1 33.1 31.2 32.8C26.8 31.4 20.6 28.4 15.6 23.4C10.8 18.6 8.2 15.6 10.4 13.4Z" fill="#E62328" stroke="#7F1D1D" stroke-width="1.4"/>
+        <!-- Specular Gloss Highlight -->
+        <path d="M14.5 14.5C18.2 15.8 22.4 19.2 25.8 23.4" stroke="#FECDD3" stroke-width="1.8" stroke-linecap="round" opacity="0.9"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- PERSISTENT SMART NAVIGATION BAR (ADAPTIVE THEME + ACTIVE PAGE STATE)  -->
+  <!-- ===================================================================== -->
+  <header id="main-navbar" class="nav-hero fixed top-0 left-0 right-0 z-40 transition-all duration-300 py-3.5 px-4 sm:px-8 lg:px-12">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+
+      <!-- Left: Chili Emblem & Two-Font TACO Alfresco Wordmark -->
+      <a href="#hero" data-nav-target="home" class="nav-route-link flex items-center gap-2 group focus:outline-none">
+        <!-- Bold Chili Mark (matches Screenshot 2 & 5 top-left logo) -->
+        <svg id="nav-chili-mark" class="w-8 h-8 text-crimson transition-transform duration-300 group-hover:-rotate-12" viewBox="0 0 40 40" fill="none">
+          <path d="M29 10C24 7 16 9 11 15C6 21 5 28 8 32C9 33.3 11 33.4 12.3 32.3C17.5 28 23.5 23.5 28.5 18.5C31.5 15.5 32.5 12.1 29 10Z" stroke="currentColor" stroke-width="2.6" fill="none"/>
+          <path d="M29 10C31 7 34 6 36 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M15 21L19 25M19 21L15 25" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="23" cy="17" r="1.6" fill="currentColor"/>
+        </svg>
+        <div class="flex items-baseline gap-1.5">
+          <span class="font-syne font-extrabold italic tracking-tight text-lg sm:text-2xl uppercase">TACO</span>
+          <span class="font-script italic font-bold text-xl sm:text-2xl tracking-normal">Alfresco</span>
+        </div>
+      </a>
+
+      <!-- Center: Uppercase Tracked Multi-Page Navigation Links -->
+      <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-6 xl:gap-8 text-[11px] font-block tracking-[0.14em] uppercase">
+        <a href="#hero" data-nav-target="home" class="nav-route-link nav-item is-active flex items-center gap-1.5 py-1 transition-opacity hover:opacity-80">
+          <span class="nav-star text-xs">✹</span>
+          <span>HOME</span>
+          <span class="nav-star text-xs">✹</span>
+        </a>
+        <a href="#menu" data-nav-target="menu" class="nav-route-link nav-item flex items-center gap-1.5 py-1 transition-opacity hover:opacity-80">
+          <span class="nav-star hidden text-xs">✹</span>
+          <span>MENU</span>
+          <span class="nav-star hidden text-xs">✹</span>
+        </a>
+        <a href="#fiestas" data-nav-target="fiestas" class="nav-route-link nav-item flex items-center gap-1.5 py-1 transition-opacity hover:opacity-80">
+          <span class="nav-star hidden text-xs">✹</span>
+          <span>FIESTAS</span>
+          <span class="nav-star hidden text-xs">✹</span>
+        </a>
+        <a href="#locations" data-nav-target="locations" class="nav-route-link nav-item flex items-center gap-1.5 py-1 transition-opacity hover:opacity-80">
+          <span class="nav-star hidden text-xs">✹</span>
+          <span>LOCATIONS</span>
+          <span class="nav-star hidden text-xs">✹</span>
+        </a>
+        <a href="#about" data-nav-target="about" class="nav-route-link nav-item flex items-center gap-1.5 py-1 transition-opacity hover:opacity-80">
+          <span class="nav-star hidden text-xs">✹</span>
+          <span>ABOUT</span>
+          <span class="nav-star hidden text-xs">✹</span>
+        </a>
+        <a href="#contact" data-nav-target="contact" class="nav-route-link nav-item flex items-center gap-1.5 py-1 transition-opacity hover:opacity-80">
+          <span class="nav-star hidden text-xs">✹</span>
+          <span>CONTACT</span>
+          <span class="nav-star hidden text-xs">✹</span>
+        </a>
+      </nav>
+
+      <!-- Right: Taco Bag Trigger, Sharp Rectangular BOOK TABLE Button & Mobile Toggle -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <!-- Taco Bag Button -->
+        <button id="open-cart-btn" type="button" aria-label="Open Taco Order Bag" class="relative flex items-center gap-1.5 px-3 py-2 border border-current/40 hover:border-current transition-colors text-xs font-bold tracking-wider uppercase">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+          <span class="hidden sm:inline">BAG</span>
+          <span id="cart-badge" class="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 text-[10px] font-bold bg-crimson text-white rounded-full border border-white/40">0</span>
+        </button>
+
+        <!-- Sharp Rectangular BOOK TABLE CTA (Matches Screenshot 1, 2 & 5) -->
+        <button id="open-booking-btn" type="button" class="px-4 sm:px-5 py-2.5 bg-crimson text-white border-2 border-white hover:bg-charcoal hover:text-white font-block text-[11px] sm:text-xs tracking-[0.12em] uppercase transition-all duration-200 shadow-md">
+          BOOK TABLE
+        </button>
+
+        <!-- Mobile Hamburger Button -->
+        <button id="mobile-menu-btn" type="button" aria-label="Toggle Mobile Navigation" class="lg:hidden p-2 border border-current/40">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-nav-drawer" class="hidden lg:hidden mt-3 bg-charcoal text-white border-2 border-crimson p-5 shadow-2xl">
+      <div class="flex flex-col space-y-3 text-xs font-block tracking-[0.16em] uppercase">
+        <a href="#hero" data-nav-target="home" class="nav-route-link mobile-nav-link py-2 border-b border-white/15 text-marigold">✹ HOME ✹</a>
+        <a href="#menu" data-nav-target="menu" class="nav-route-link mobile-nav-link py-2 border-b border-white/15 hover:text-marigold">MENU</a>
+        <a href="#fiestas" data-nav-target="fiestas" class="nav-route-link mobile-nav-link py-2 border-b border-white/15 hover:text-marigold">FIESTAS</a>
+        <a href="#locations" data-nav-target="locations" class="nav-route-link mobile-nav-link py-2 border-b border-white/15 hover:text-marigold">LOCATIONS</a>
+        <a href="#about" data-nav-target="about" class="nav-route-link mobile-nav-link py-2 border-b border-white/15 hover:text-marigold">ABOUT</a>
+        <a href="#contact" data-nav-target="contact" class="nav-route-link mobile-nav-link py-2 hover:text-marigold">CONTACT</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 1: FULL-BLEED 100vh AUTO-CYCLING HERO (CHANGES EVERY 2 SEC)   -->
+  <!-- ===================================================================== -->
+  <section id="hero" class="relative w-full h-screen min-h-[600px] overflow-hidden bg-charcoal select-none border-r-4 border-crimson">
+
+    <!-- 5 Warm-Lit Mexican Food & Drink Slides (Crossfade every 2000ms) -->
+    <div id="hero-slides-container" class="absolute inset-0">
+      <div class="hero-slide active">
+        <img
+          src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=1920&q=85"
+          onerror="this.onerror=null;this.src='https://placehold.co/1920x1080/291D16/FAF6F0?text=Taco+Alfresco+Viman+Nagar';"
+          alt="Warm-lit Mexican street tacos with charred lime and fresh cilantro"
+          class="w-full h-full object-cover object-center"
+        />
+      </div>
+
+      <div class="hero-slide">
+        <img
+          src="https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?auto=format&fit=crop&w=1920&q=85"
+          onerror="this.onerror=null;this.src='https://placehold.co/1920x1080/3A2218/FAF6F0?text=Handmade+Tacos+%26+Salsa';"
+          alt="Handmade corn tortillas piled with spiced fillings, radish and salsa"
+          class="w-full h-full object-cover object-center"
+        />
+      </div>
+
+      <div class="hero-slide">
+        <img
+          src="https://images.unsplash.com/photo-1618040996337-56904b7850b9?auto=format&fit=crop&w=1920&q=85"
+          onerror="this.onerror=null;this.src='https://placehold.co/1920x1080/332016/FAF6F0?text=Grilled+Quesadillas';"
+          alt="Toasted Mexican quesadillas served with fresh guacamole and pico de gallo"
+          class="w-full h-full object-cover object-center"
+        />
+      </div>
+
+      <div class="hero-slide">
+        <img
+          src="https://images.unsplash.com/photo-1513456852971-30c0b8199d4d?auto=format&fit=crop&w=1920&q=85"
+          onerror="this.onerror=null;this.src='https://placehold.co/1920x1080/2E1D15/FAF6F0?text=Loaded+Nachos+Platter';"
+          alt="Loaded tortilla nachos topped with melted queso, jalapenos and salsa"
+          class="w-full h-full object-cover object-center"
+        />
+      </div>
+
+      <div class="hero-slide">
+        <img
+          src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1920&q=85"
+          onerror="this.onerror=null;this.src='https://placehold.co/1920x1080/241812/FAF6F0?text=Open-Air+Dining+Pune';"
+          alt="Sunlit table spread at Taco Alfresco in Viman Nagar"
+          class="w-full h-full object-cover object-center"
+        />
+      </div>
+    </div>
+
+    <!-- Subtle Top & Bottom Vignette -->
+    <div class="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/50 pointer-events-none z-10"></div>
+
+    <!-- Bottom Status Pill & Interactive Slide Dots -->
+    <div class="absolute bottom-14 left-4 right-4 sm:left-8 sm:right-8 z-20 flex flex-wrap items-center justify-between gap-3 pointer-events-none">
+      <div class="pointer-events-auto inline-flex items-center gap-2.5 bg-charcoal/85 backdrop-blur-md text-white px-3.5 py-1.5 rounded-full border border-white/15 text-xs">
+        <span id="live-status-dot" class="w-2 h-2 rounded-full bg-cilantro animate-pulse"></span>
+        <span id="live-status-text" class="font-semibold tracking-wide">Open · 11:00 AM – 12:00 AM</span>
+        <span class="text-white/40">|</span>
+        <span class="text-marigold font-bold">4.6 ★</span>
+        <span class="text-white/80">Viman Nagar, Pune</span>
+      </div>
+
+      <div id="hero-dots" class="pointer-events-auto flex items-center gap-2 bg-charcoal/75 backdrop-blur-sm px-3 py-1.5 rounded-full border border-white/15">
+        <button type="button" data-slide="0" aria-label="Slide 1" class="hero-dot w-5 h-1.5 rounded-full bg-white transition-all"></button>
+        <button type="button" data-slide="1" aria-label="Slide 2" class="hero-dot w-2 h-1.5 rounded-full bg-white/40 hover:bg-white/75 transition-all"></button>
+        <button type="button" data-slide="2" aria-label="Slide 3" class="hero-dot w-2 h-1.5 rounded-full bg-white/40 hover:bg-white/75 transition-all"></button>
+        <button type="button" data-slide="3" aria-label="Slide 4" class="hero-dot w-2 h-1.5 rounded-full bg-white/40 hover:bg-white/75 transition-all"></button>
+        <button type="button" data-slide="4" aria-label="Slide 5" class="hero-dot w-2 h-1.5 rounded-full bg-white/40 hover:bg-white/75 transition-all"></button>
+      </div>
+    </div>
+
+    <!-- Bottom Crimson Promo Marquee Ticker (Flush with bottom of Hero) -->
+    <div class="absolute bottom-0 left-0 right-0 z-20 bg-crimson text-white h-10 flex items-center overflow-hidden">
+      <div class="animate-marquee flex items-center whitespace-nowrap text-[11px] sm:text-xs font-block tracking-[0.12em] uppercase">
+        <div class="flex items-center">
+          <span class="mx-6">TACO ALFRESCO · VIMAN NAGAR, PUNE</span>
+          <span class="text-marigold starburst-spin text-sm">✹</span>
+          <span class="mx-6">HANDMADE TACOS, QUESADILLAS &amp; THICK HOT CHOCOLATE (₹200–₹400)</span>
+          <span class="text-marigold starburst-spin text-sm">✹</span>
+          <span class="mx-6">OPEN DAILY · 11:00 AM TO 12:00 AM MIDNIGHT</span>
+          <span class="text-marigold starburst-spin text-sm">✹</span>
+          <span class="mx-6">LANE NO. 6, NEAR GANPATI CHOWK · CALL 090016 99595</span>
+          <span class="text-marigold starburst-spin text-sm">✹</span>
+        </div>
+        <div class="flex items-center" aria-hidden="true">
+          <span class="mx-6">TACO ALFRESCO · VIMAN NAGAR, PUNE</span>
+          <span class="text-marigold starburst-spin text-sm">✹</span>
+          <span class="mx-6">HANDMADE TACOS, QUESADILLAS &amp; THICK HOT CHOCOLATE (₹200–₹400)</span>
+          <span class="text-marigold starburst-spin text-sm">✹</span>
+          <span class="mx-6">OPEN DAILY · 11:00 AM TO 12:00 AM MIDNIGHT</span>
+          <span class="text-marigold starburst-spin text-sm">✹</span>
+          <span class="mx-6">LANE NO. 6, NEAR GANPATI CHOWK · CALL 090016 99595</span>
+          <span class="text-marigold starburst-spin text-sm">✹</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 2: BLUSH-PINK (#FCE4E6) & BOLD RED (#E62328) COOKING VIDEO    -->
+  <!-- Matches Screenshots 2 & 5                                             -->
+  <!-- ===================================================================== -->
+  <section id="editorial-blush" class="relative min-h-screen bg-blush text-crimson border-t-4 border-r-4 border-b-4 border-crimson overflow-hidden flex flex-col justify-between px-4 sm:px-10 lg:px-16 py-12 sm:py-16">
+
+    <!-- Top Right: Cursor-Sliding Live-Action Moving Taco-Grilling Filmstrip Frame -->
+    <div class="max-w-7xl w-full mx-auto flex justify-center md:justify-end z-20" id="cooking-video-wrapper">
+      <!-- Anchor keeps the card's resting spot; the card itself slides after the cursor -->
+      <div id="cooking-video-anchor" class="relative w-44 sm:w-52 md:w-56 aspect-[3/4]">
+        <div id="cooking-video-card" class="absolute inset-0 pointer-events-none border-[3px] border-crimson bg-charcoal shadow-xl overflow-hidden group">
+          <!-- Multi-Angle Real Culinary Photography Clips with Continuous Ken Burns Pan/Zoom -->
+          <div id="comal-filmstrip" class="absolute inset-0">
+            <div class="comal-clip active">
+              <img
+                src="https://images.unsplash.com/photo-1552332386-f8dd00dc2f85?auto=format&fit=crop&w=700&q=85"
+                onerror="this.onerror=null;this.src='https://placehold.co/600x800/291D16/FFD60A?text=Sizzling+Tacos';"
+                alt="Sizzling grilled tacos fresh off the hot comal"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <div class="comal-clip">
+              <img
+                src="https://images.unsplash.com/photo-1599974579688-8dbdd335c77f?auto=format&fit=crop&w=700&q=85"
+                onerror="this.onerror=null;this.src='https://placehold.co/600x800/332016/FFD60A?text=Toasting+Tortillas';"
+                alt="Warm golden corn tortillas toasting on a hot griddle"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <div class="comal-clip">
+              <img
+                src="https://images.unsplash.com/photo-1618040996337-56904b7850b9?auto=format&fit=crop&w=700&q=85"
+                onerror="this.onerror=null;this.src='https://placehold.co/600x800/2E1D15/FFD60A?text=Melting+Quesadillas';"
+                alt="Cheese melting inside a crispy grilled quesadilla"
+                class="w-full h-full object-cover"
+              />
+            </div>
+            <div class="comal-clip">
+              <img
+                src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=700&q=85"
+                onerror="this.onerror=null;this.src='https://placehold.co/600x800/241812/FFD60A?text=Fresh+Garnish';"
+                alt="Finishing tacos with fresh cilantro, lime, and roasted salsa"
+                class="w-full h-full object-cover"
+              />
+            </div>
+          </div>
+
+          <!-- Warm Griddle Heat Shimmer & Subtle Rising Steam Canvas -->
+          <div class="comal-heat-glow absolute inset-0 pointer-events-none z-10"></div>
+          <canvas id="comal-steam-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-10"></canvas>
+
+          <!-- Live Kitchen Badge -->
+          <div class="absolute bottom-2 left-2 right-2 z-20 flex items-center justify-between bg-crimson/95 text-white px-2 py-1 text-[9px] font-block tracking-wider uppercase shadow-sm">
+            <span class="flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-marigold animate-ping"></span>
+              LIVE COMAL
+            </span>
+            <span>LANE 6</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Centerpiece Typography Stack (Matches Screenshot 2 & 5) -->
+    <div class="max-w-4xl mx-auto text-center my-10 sm:my-6 z-10 reveal">
+      <!-- Centered Red Chili Outline Icon -->
+      <div class="flex justify-center mb-3">
+        <svg class="w-11 h-11 text-crimson" viewBox="0 0 44 44" fill="none">
+          <path d="M32 11C26.5 7.5 17.5 9.8 12 16.5C6.5 23.2 5.5 31 8.8 35.2C10 36.7 12.2 36.8 13.6 35.6C19.3 30.8 25.8 25.8 31.4 20.2C34.7 16.9 35.8 13.3 32 11Z" stroke="#E62328" stroke-width="2.6" fill="none"/>
+          <path d="M32 11C34.2 7.8 37.5 6.5 39.8 7.8" stroke="#E62328" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M16.5 23L21 27.5M21 23L16.5 27.5" stroke="#E62328" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="25.5" cy="18.5" r="1.8" fill="#E62328"/>
+        </svg>
+      </div>
+
+      <!-- Blackletter Subheading -->
+      <p class="font-blackletter text-2xl sm:text-3xl md:text-4xl text-crimson tracking-wide">
+        Music. Mocktails. Community.
+      </p>
+
+      <!-- Blocky Bold Uppercase Display Headline -->
+      <h1 class="mt-3 font-block text-3xl sm:text-5xl md:text-[54px] text-crimson uppercase leading-[1.06] tracking-tight">
+        EATING TACOS &amp; CHILLING<br class="hidden sm:inline" /> ALFRESCO IN <span class="font-script italic normal-case text-4xl sm:text-6xl md:text-[62px] font-bold">Viman Nagar</span>
+      </h1>
+
+      <!-- Underlined SEE OUR MENU CTA -->
+      <div class="mt-7">
+        <a href="#menu" data-nav-target="menu" class="nav-route-link inline-block font-block text-xs sm:text-sm tracking-[0.14em] uppercase text-crimson border-b-2 border-crimson pb-1 hover:opacity-75 transition-opacity">
+          SEE OUR MENU
+        </a>
+      </div>
+    </div>
+
+    <!-- Bottom-Right Monochrome Red Folk-Art Line Illustration (Sun, Cactus & Sombrero Figure) -->
+    <div class="pointer-events-none select-none flex justify-end items-end -mb-12 sm:-mb-16 -mr-2 sm:-mr-6 z-0">
+      <svg class="w-56 sm:w-72 md:w-80 h-auto text-crimson" viewBox="0 0 320 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Folk Sun with Wavy Rays -->
+        <circle cx="155" cy="72" r="22" stroke="#E62328" stroke-width="2"/>
+        <circle cx="155" cy="72" r="14" stroke="#E62328" stroke-width="1.5"/>
+        <path d="M155 36V45M155 99V108M119 72H128M182 72H191M130 47L136 53M174 91L180 97M180 47L174 53M136 91L130 97" stroke="#E62328" stroke-width="2" stroke-linecap="round"/>
+        <!-- Decorative Dotted Arc -->
+        <circle cx="122" cy="96" r="3.5" fill="#E62328"/>
+        <circle cx="111" cy="112" r="3.5" fill="#E62328"/>
+        <circle cx="102" cy="129" r="3.5" fill="#E62328"/>
+        <circle cx="95" cy="147" r="3.5" fill="#E62328"/>
+        <circle cx="91" cy="166" r="3.5" fill="#E62328"/>
+        <!-- Saguaro Cacti -->
+        <path d="M84 340V235C84 227 96 227 96 235V340" fill="#E62328"/>
+        <path d="M84 275H70C65 275 65 255 70 255C74 255 74 267 74 267H84" fill="#E62328"/>
+        <path d="M96 265H110C115 265 115 245 110 245C106 245 106 257 106 257H96" fill="#E62328"/>
+        <!-- Smaller Cactus -->
+        <path d="M132 340V282C132 276 141 276 141 282V340" fill="#E62328"/>
+        <path d="M132 308H122C118 308 118 294 122 294C125 294 125 302 125 302H132" fill="#E62328"/>
+        <path d="M141 302H151C155 302 155 288 151 288C148 288 148 296 148 296H141" fill="#E62328"/>
+        <!-- Agave / Desert Shrubs -->
+        <path d="M115 215C110 202 116 196 121 206C123 192 131 192 132 206C138 196 144 202 138 215Z" fill="#E62328"/>
+        <path d="M206 60C202 50 207 45 211 53C213 42 219 42 220 53C225 45 230 50 225 60Z" fill="#E62328"/>
+        <!-- Fiesta Character in Wide-Brim Hat -->
+        <ellipse cx="232" cy="126" rx="74" ry="16" fill="#E62328"/>
+        <path d="M204 122C206 96 220 90 232 96C244 90 258 96 260 122Z" fill="#E62328"/>
+        <!-- Face & Braids -->
+        <path d="M214 132C214 152 222 162 232 162C242 162 250 152 250 132" stroke="#E62328" stroke-width="2.2" fill="#FCE4E6"/>
+        <circle cx="224" cy="142" r="2" fill="#E62328"/>
+        <circle cx="240" cy="142" r="2" fill="#E62328"/>
+        <path d="M227 152C230 155 234 155 237 152" stroke="#E62328" stroke-width="2" stroke-linecap="round"/>
+        <!-- Bandana & Poncho / Skirt -->
+        <path d="M218 164L232 182L246 164Z" fill="#E62328"/>
+        <path d="M192 176C205 168 259 168 272 176L286 340H178Z" stroke="#E62328" stroke-width="2.4" fill="#FCE4E6"/>
+        <path d="M196 246C215 254 249 254 268 246L274 316C248 324 216 324 190 316Z" fill="#E62328"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 3: BOLD CRIMSON (#E62328) EDITORIAL & LAYERED TACO COLLAGE    -->
+  <!-- Matches Screenshots 3 & 4                                             -->
+  <!-- ===================================================================== -->
+  <section id="editorial-crimson" class="relative bg-crimson text-white pt-20 sm:pt-28 pb-24 sm:pb-32 px-4 sm:px-10 lg:px-16 overflow-hidden">
+
+    <!-- Far-Left & Far-Right Tiny Floating Yellow Chili Accents (Matches Screenshot 3 & 4) -->
+    <svg class="hidden sm:block absolute left-8 top-[58%] w-7 h-7 text-marigold transform -rotate-12" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+      <path d="M24 18c-4 3-10 3-15 0-3-2-4-5-3-7 .4-.7 1.3-.8 1.9-.2 2.4 2.2 6.2 3.2 10.2 2.8 2.2-.2 4.3-1 5.9-.2 1.2.6 1.2 4.6 0 5.6z"/>
+    </svg>
+    <svg class="hidden sm:block absolute right-0 top-[44%] w-7 h-7 text-marigold transform rotate-12" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+      <path d="M24 18c-4 3-10 3-15 0-3-2-4-5-3-7 .4-.7 1.3-.8 1.9-.2 2.4 2.2 6.2 3.2 10.2 2.8 2.2-.2 4.3-1 5.9-.2 1.2.6 1.2 4.6 0 5.6z"/>
+    </svg>
+
+    <div class="max-w-5xl mx-auto">
+      <!-- Upper Split Editorial Header (Matches Screenshot 4) -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 items-start reveal">
+        <!-- Left Lockup: White Blackletter + Italic Script -->
+        <div class="md:col-span-5 md:text-right">
+          <h2 class="font-blackletter text-4xl sm:text-5xl lg:text-[54px] text-white leading-none">
+            Tacos here
+          </h2>
+          <div class="font-script italic font-bold text-3xl sm:text-4xl text-marigold mt-1">
+            Alfresco
+          </div>
+        </div>
+
+        <!-- Right Column: Editorial Story + Underlined ABOUT US Link -->
+        <div class="md:col-span-7 max-w-xl">
+          <p class="text-sm sm:text-base text-white/95 font-medium leading-relaxed">
+            It started with a love for Mexican street food and a simple thought: Viman Nagar needed real open-air tacos. &ldquo;Alfresco&rdquo; means dining in the open air&mdash;great tacos, right here on Lane No. 6 near Ganpati Chowk. Taco Alfresco is more than a cafe; it&rsquo;s a late-night courtyard experience and a place to belong.
+          </p>
+          <div class="mt-5">
+            <a href="#about" data-nav-target="about" class="nav-route-link inline-block font-block text-xs tracking-[0.14em] uppercase text-white border-b-2 border-white pb-1 hover:text-marigold hover:border-marigold transition-colors">
+              ABOUT US
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Centerpiece Layered Photo Collage (Matches Screenshots 4 & 3) -->
+      <div class="relative max-w-xl mx-auto mt-16 sm:mt-24 mb-8 reveal">
+
+        <!-- Overlapping Top-Left 16-Point Marigold Yellow Starburst -->
+        <div class="absolute -top-10 -left-4 sm:-left-12 z-20 pointer-events-none select-none">
+          <svg class="w-24 h-24 sm:w-28 sm:h-28 text-marigold starburst-spin drop-shadow-md" viewBox="0 0 120 120" fill="currentColor">
+            <polygon points="60,2 68,36 96,14 82,46 116,44 88,64 116,84 82,82 96,114 68,92 60,120 52,92 24,114 38,82 4,84 32,64 4,44 38,46 24,14 52,36" />
+          </svg>
+        </div>
+
+        <!-- Overlapping Top-Right Square Inset: Frosted Glass Margarita / Cooler -->
+        <div class="absolute -top-12 -right-2 sm:-right-14 z-20 w-28 h-28 sm:w-36 sm:h-36 shadow-2xl overflow-hidden border-2 border-white/25 bg-blue-950">
+          <img
+            src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=500&q=85"
+            onerror="this.onerror=null;this.src='https://placehold.co/400x400/1E3A8A/FFFFFF?text=Citrus+Cooler';"
+            alt="Frosted citrus cooler in coupe glass"
+            class="w-full h-full object-cover"
+          />
+        </div>
+
+        <!-- Center Tall Card: Red & White Checkered Tablecloth + Overhead Loaded Street Taco -->
+        <div class="relative z-10 checkered-red-white p-4 sm:p-7 shadow-2xl mx-auto max-w-md sm:max-w-lg">
+          <div class="relative aspect-[4/5] overflow-hidden rounded-xl shadow-inner bg-amber-900/20">
+            <img
+              src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=900&q=85"
+              onerror="this.onerror=null;this.src='https://placehold.co/700x850/D94E28/FFFFFF?text=Loaded+Street+Taco';"
+              alt="Overhead golden corn taco topped with jalapeños, lime wedge, cilantro and chipotle crema"
+              class="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+            />
+          </div>
+        </div>
+
+        <!-- Overlapping Bottom-Left Square Inset: Golden Corn Tortillas on Comal Griddle (Matches Screenshot 3) -->
+        <div class="absolute -bottom-10 -left-2 sm:-left-14 z-20 w-32 h-32 sm:w-40 sm:h-40 shadow-2xl overflow-hidden border-2 border-white/25 bg-stone-900">
+          <img
+            src="https://images.unsplash.com/photo-1599974579688-8dbdd335c77f?auto=format&fit=crop&w=500&q=85"
+            onerror="this.onerror=null;this.src='https://placehold.co/400x400/292524/FFD60A?text=Fresh+Tortillas';"
+            alt="Warm golden corn tortillas on griddle"
+            class="w-full h-full object-cover"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 4: INTERACTIVE MENU PAGE / SECTION (VIMAN NAGAR FAVORITES)    -->
+  <!-- ===================================================================== -->
+  <section id="menu" class="py-20 sm:py-28 px-4 sm:px-8 lg:px-12 bg-blush border-t-4 border-crimson">
+    <div class="max-w-7xl mx-auto">
+
+      <!-- Header & Controls -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 reveal">
+        <div>
+          <span class="font-block text-xs tracking-[0.18em] uppercase text-crimson">
+            ✹ FRESH OFF THE COMAL · ₹200–₹400
+          </span>
+          <h2 class="mt-2 font-block text-3xl sm:text-5xl text-crimson uppercase tracking-tight">
+            Our Signature Menu
+          </h2>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 self-start md:self-auto">
+          <!-- Real-Time Dish Search Input -->
+          <div class="relative">
+            <input
+              id="menu-search-input"
+              type="search"
+              placeholder="Search tacos, prawns, cocoa..."
+              aria-label="Search menu dishes"
+              class="w-56 sm:w-64 pl-3.5 pr-8 py-2.5 bg-white border-2 border-crimson text-xs font-medium text-charcoal placeholder:text-charcoal/45 focus:outline-none"
+            />
+            <span class="absolute right-2.5 top-1/2 -translate-y-1/2 text-crimson text-xs pointer-events-none">⌕</span>
+          </div>
+
+          <!-- Veg Only Switch -->
+          <label class="inline-flex items-center gap-3 bg-white px-4 py-2.5 border-2 border-crimson select-none shadow-xs">
+            <input id="veg-only-toggle" type="checkbox" class="sr-only peer" />
+            <span class="w-10 h-5 bg-charcoal/20 rounded-full relative transition-colors peer-checked:bg-cilantro after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-4 after:h-4 after:bg-white after:rounded-full after:transition-transform peer-checked:after:translate-x-5"></span>
+            <span class="text-xs font-block uppercase tracking-wider text-charcoal flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-xs border border-cilantro flex items-center justify-center">
+                <span class="w-1.5 h-1.5 rounded-full bg-cilantro"></span>
+              </span>
+              Veg Only
+            </span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Category Filter Tabs -->
+      <div id="menu-category-tabs" class="flex flex-wrap items-center gap-2.5 mb-10 reveal">
+        <button type="button" data-category="All" class="menu-tab active px-4 py-2.5 text-xs font-block uppercase tracking-wider bg-crimson text-white border-2 border-crimson transition-all">
+          All Favorites
+        </button>
+        <button type="button" data-category="Signature Tacos" class="menu-tab px-4 py-2.5 text-xs font-block uppercase tracking-wider bg-white text-crimson hover:bg-crimson hover:text-white border-2 border-crimson transition-all">
+          Signature Tacos
+        </button>
+        <button type="button" data-category="Quesadillas & Burritos" class="menu-tab px-4 py-2.5 text-xs font-block uppercase tracking-wider bg-white text-crimson hover:bg-crimson hover:text-white border-2 border-crimson transition-all">
+          Quesadillas &amp; Burritos
+        </button>
+        <button type="button" data-category="Loaded Nachos & Sides" class="menu-tab px-4 py-2.5 text-xs font-block uppercase tracking-wider bg-white text-crimson hover:bg-crimson hover:text-white border-2 border-crimson transition-all">
+          Loaded Nachos &amp; Sides
+        </button>
+        <button type="button" data-category="Hot Chocolate & Smoothies" class="menu-tab px-4 py-2.5 text-xs font-block uppercase tracking-wider bg-white text-crimson hover:bg-crimson hover:text-white border-2 border-crimson transition-all">
+          Hot Chocolate &amp; Smoothies
+        </button>
+      </div>
+
+      <!-- Menu Cards Grid (Populated via JS) -->
+      <div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 5: FIESTAS & EVENTS PAGE / SECTION                            -->
+  <!-- ===================================================================== -->
+  <section id="fiestas" class="py-20 sm:py-28 px-4 sm:px-8 lg:px-12 bg-crimson text-white border-t-4 border-blush">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center reveal">
+        <div class="lg:col-span-7">
+          <span class="inline-block px-3 py-1 bg-marigold text-charcoal font-block text-[11px] tracking-[0.16em] uppercase mb-4">
+            ✹ FIESTAS, TACO TUESDAYS &amp; COURTYARD NIGHTS
+          </span>
+          <h2 class="font-block text-3xl sm:text-5xl uppercase leading-tight">
+            Host Your Next Celebration Under The Viman Nagar Stars.
+          </h2>
+          <p class="mt-4 text-white/90 text-base sm:text-lg leading-relaxed">
+            Whether it&rsquo;s a birthday bash, college reunion, or midnight taco run with your crew, our open-air patio on Lane No. 6 sets the vibe. Book custom DIY Taco &amp; Loaded Nacho platters starting at ₹250 per guest.
+          </p>
+
+          <!-- Weekly Fiesta Highlights -->
+          <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4 text-charcoal">
+            <div class="bg-blush p-4 border-2 border-white">
+              <div class="font-block text-xs text-crimson uppercase">TACO TUESDAYS</div>
+              <div class="mt-1 font-bold text-sm">3 Signature Tacos + Cooler Combo</div>
+            </div>
+            <div class="bg-blush p-4 border-2 border-white">
+              <div class="font-block text-xs text-crimson uppercase">WEEKEND ACOUSTIC</div>
+              <div class="mt-1 font-bold text-sm">Live Indie &amp; Latin Beats @ 8 PM</div>
+            </div>
+            <div class="bg-blush p-4 border-2 border-white">
+              <div class="font-block text-xs text-crimson uppercase">MIDNIGHT HOURS</div>
+              <div class="mt-1 font-bold text-sm">Open Every Night Till 12:00 AM</div>
+            </div>
+          </div>
+
+          <div class="mt-8 flex flex-wrap gap-4">
+            <button type="button" onclick="openBookingModal('Alfresco Patio (Group Fiesta)')" class="px-6 py-3.5 bg-marigold text-charcoal hover:bg-white font-block text-xs tracking-[0.14em] uppercase transition-colors shadow-lg">
+              Book a Fiesta Table
+            </button>
+            <a href="tel:+919001699595" class="px-6 py-3.5 border-2 border-white text-white hover:bg-white hover:text-crimson font-block text-xs tracking-[0.14em] uppercase transition-colors">
+              Call 090016 99595
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="border-4 border-blush shadow-2xl overflow-hidden aspect-[4/3]">
+            <img
+              src="https://images.unsplash.com/photo-1599974579688-8dbdd335c77f?auto=format&fit=crop&w=1000&q=85"
+              onerror="this.onerror=null;this.src='https://placehold.co/800x600/291D16/FAF6F0?text=Taco+Fiesta+Spread';"
+              alt="Group taco platter for parties at Taco Alfresco"
+              class="w-full h-full object-cover"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 6: ABOUT & VIMAN NAGAR REVIEWS PAGE / SECTION                 -->
+  <!-- ===================================================================== -->
+  <section id="about" class="py-20 sm:py-28 px-4 sm:px-8 lg:px-12 bg-cream text-charcoal border-t-4 border-crimson">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center reveal">
+        <div class="lg:col-span-5">
+          <div class="border-4 border-crimson shadow-xl overflow-hidden aspect-[4/3]">
+            <img
+              src="https://images.unsplash.com/photo-1552332386-f8dd00dc2f85?auto=format&fit=crop&w=1000&q=85"
+              onerror="this.onerror=null;this.src='https://placehold.co/800x600/F2EAE0/1C1917?text=Taco+Alfresco+Story';"
+              alt="Freshly assembled tacos at Taco Alfresco Viman Nagar"
+              class="w-full h-full object-cover"
+            />
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <span class="font-block text-xs tracking-[0.18em] uppercase text-crimson">
+            ✹ OUR STORY · 4.6 ★ GOOGLE RATED
+          </span>
+          <h2 class="mt-2 font-block text-3xl sm:text-5xl text-charcoal uppercase leading-tight">
+            Crafted Fresh Daily in the Heart of Viman Nagar.
+          </h2>
+          <p class="mt-4 text-base text-charcoal/80 leading-relaxed">
+            Located on Lane No. 6 off Anand Vidya Niketan High School Road near Ganpati Chowk, <strong>Taco Alfresco</strong> was created for Pune food lovers who crave bold Mexican spices without stiff fine-dining prices. Everything from our house-fried tortilla chips and slow-simmered salsas to our velvety thick hot chocolate and banana avocado smoothies is prepared fresh to order.
+          </p>
+
+          <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <article class="bg-blush p-5 border-2 border-crimson">
+              <div class="text-crimson font-bold text-sm">★★★★★</div>
+              <p class="mt-2 text-xs text-charcoal/90 leading-relaxed">
+                &ldquo;Best pocket-friendly Mexican spot in Viman Nagar. The prawns quesadilla and thick hot chocolate after 10 PM hit different!&rdquo;
+              </p>
+              <div class="mt-3 font-block text-[10px] uppercase text-crimson">&mdash; Rohan Kulkarni</div>
+            </article>
+
+            <article class="bg-blush p-5 border-2 border-crimson">
+              <div class="text-crimson font-bold text-sm">★★★★★</div>
+              <p class="mt-2 text-xs text-charcoal/90 leading-relaxed">
+                &ldquo;Breezy outdoor patio on Lane 6. Crunchy chipotle paneer tacos and banana avocado smoothie are super fresh.&rdquo;
+              </p>
+              <div class="mt-3 font-block text-[10px] uppercase text-crimson">&mdash; Sneha Deshmukh</div>
+            </article>
+
+            <article class="bg-blush p-5 border-2 border-crimson">
+              <div class="text-crimson font-bold text-sm">★★★★★</div>
+              <p class="mt-2 text-xs text-charcoal/90 leading-relaxed">
+                &ldquo;Open till midnight which makes it our go-to hangout place. Loaded nachos stay crisp till the very last bite.&rdquo;
+              </p>
+              <div class="mt-3 font-block text-[10px] uppercase text-crimson">&mdash; Aarav Mehta</div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SECTION 7: LOCATIONS & CONTACT PAGE / SECTION (VIMAN NAGAR, PUNE)     -->
+  <!-- ===================================================================== -->
+  <section id="locations" class="py-20 sm:py-28 px-4 sm:px-8 lg:px-12 bg-blush border-t-4 border-crimson">
+    <div id="contact" class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
+
+      <!-- Left: Exact Business Address, Hours, Phone & Directions -->
+      <div class="lg:col-span-6 bg-white p-8 sm:p-10 border-4 border-crimson shadow-lg flex flex-col justify-between reveal">
+        <div>
+          <span class="font-block text-xs tracking-[0.18em] uppercase text-crimson">
+            ✹ LOCATION &amp; HOURS · PUNE
+          </span>
+          <h2 class="mt-2 font-block text-3xl sm:text-4xl text-charcoal uppercase">
+            Visit Taco Alfresco
+          </h2>
+
+          <div class="mt-8 space-y-6 text-sm sm:text-base">
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 bg-crimson text-white flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-block text-xs uppercase tracking-wider text-crimson">Address</h3>
+                <p class="mt-1 text-charcoal font-medium leading-relaxed">
+                  Lane No.- 6, 1, Anand Vidya Niketan High School Rd, near Ganpati Chowk, Viman Nagar, Pune, Maharashtra 411014
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 bg-crimson text-white flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-block text-xs uppercase tracking-wider text-crimson">Opening Hours &amp; Price</h3>
+                <p class="mt-1 text-charcoal font-medium">Open Daily: <strong>11:00 AM – 12:00 AM</strong> · ₹200–₹400 · 4.6 ★</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 bg-crimson text-white flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-block text-xs uppercase tracking-wider text-crimson">Phone &amp; WhatsApp</h3>
+                <a href="tel:+919001699595" class="mt-1 inline-block font-block text-lg text-charcoal hover:text-crimson">
+                  090016 99595
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-8 pt-6 border-t-2 border-crimson/20 flex flex-wrap gap-3">
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=Taco+Alfresco+Lane+No+6+Viman+Nagar+Pune+411014"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-5 py-3 bg-crimson hover:bg-charcoal text-white font-block text-xs tracking-[0.12em] uppercase transition-colors"
+          >
+            Open Google Maps
+          </a>
+          <button
+            id="copy-address-btn"
+            type="button"
+            class="px-5 py-3 bg-white border-2 border-crimson text-crimson hover:bg-crimson hover:text-white font-block text-xs tracking-[0.12em] uppercase transition-colors"
+          >
+            Copy Address
+          </button>
+          <button type="button" onclick="openBookingModal()" class="px-5 py-3 bg-blush border-2 border-crimson text-crimson hover:bg-crimson hover:text-white font-block text-xs tracking-[0.12em] uppercase transition-colors">
+            Reserve Table
+          </button>
+        </div>
+      </div>
+
+      <!-- Right: Direct Contact & Inquiry Form -->
+      <div class="lg:col-span-6 bg-white p-8 sm:p-10 border-4 border-crimson shadow-lg reveal">
+        <span class="font-block text-xs tracking-[0.18em] uppercase text-crimson">
+          ✹ SAY HOLA TO US
+        </span>
+        <h2 class="mt-2 font-block text-3xl sm:text-4xl text-charcoal uppercase">
+          Send a Message
+        </h2>
+        <p class="mt-2 text-sm text-charcoal/75">
+          Questions about catering, bulk taco boxes, or late-night table availability? Drop us a note and connect instantly via WhatsApp.
+        </p>
+
+        <form id="contact-form" class="mt-6 space-y-4">
+          <div>
+            <label for="contact-name" class="block font-block text-[11px] uppercase tracking-wider text-charcoal mb-1.5">Your Name</label>
+            <input id="contact-name" type="text" required placeholder="Your full name" class="w-full px-4 py-3 bg-blush/60 border-2 border-crimson/40 focus:border-crimson focus:outline-none text-sm" />
+          </div>
+          <div>
+            <label for="contact-topic" class="block font-block text-[11px] uppercase tracking-wider text-charcoal mb-1.5">Topic</label>
+            <select id="contact-topic" class="w-full px-4 py-3 bg-blush/60 border-2 border-crimson/40 focus:border-crimson focus:outline-none text-sm">
+              <option value="Table Inquiry">Table Inquiry</option>
+              <option value="Group Fiesta / Birthday Catering">Group Fiesta / Birthday Catering</option>
+              <option value="Takeaway / Bulk Order">Takeaway / Bulk Order</option>
+              <option value="Feedback">Feedback</option>
+            </select>
+          </div>
+          <div>
+            <label for="contact-message" class="block font-block text-[11px] uppercase tracking-wider text-charcoal mb-1.5">Message</label>
+            <textarea id="contact-message" rows="3" required placeholder="Tell us how we can make your taco night awesome..." class="w-full px-4 py-3 bg-blush/60 border-2 border-crimson/40 focus:border-crimson focus:outline-none text-sm"></textarea>
+          </div>
+          <button type="submit" class="w-full py-3.5 bg-crimson hover:bg-charcoal text-white font-block text-xs tracking-[0.14em] uppercase transition-colors shadow-md">
+            Send via WhatsApp (090016 99595)
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER                                                                -->
+  <!-- ===================================================================== -->
+  <footer class="bg-charcoal text-white py-14 px-4 sm:px-8 lg:px-12 border-t-4 border-crimson">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+      <div>
+        <div class="flex items-center gap-1.5">
+          <span class="font-syne font-extrabold italic text-white text-2xl uppercase">TACO</span>
+          <span class="font-script italic font-bold text-marigold text-3xl">Alfresco</span>
+        </div>
+        <p class="mt-2 text-xs text-white/75 max-w-md">
+          Lane No.- 6, 1, Anand Vidya Niketan High School Rd, near Ganpati Chowk, Viman Nagar, Pune, Maharashtra 411014
+        </p>
+      </div>
+
+      <div class="flex flex-wrap gap-6 text-xs font-block tracking-[0.14em] uppercase text-white/85">
+        <a href="#hero" data-nav-target="home" class="nav-route-link hover:text-marigold transition-colors">Home</a>
+        <a href="#menu" data-nav-target="menu" class="nav-route-link hover:text-marigold transition-colors">Menu</a>
+        <a href="#fiestas" data-nav-target="fiestas" class="nav-route-link hover:text-marigold transition-colors">Fiestas</a>
+        <a href="#locations" data-nav-target="locations" class="nav-route-link hover:text-marigold transition-colors">Locations</a>
+        <a href="#about" data-nav-target="about" class="nav-route-link hover:text-marigold transition-colors">About</a>
+        <a href="tel:+919001699595" class="text-marigold hover:underline">090016 99595</a>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto mt-10 pt-6 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/55">
+      <p>&copy; <span id="current-year"></span> Taco Alfresco, Viman Nagar, Pune. All rights reserved.</p>
+      <p>Open Daily 11:00 AM – 12:00 AM · 4.6 ★ Mexican Kitchen</p>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- SLIDE-OVER TACO ORDER BAG DRAWER                                      -->
+  <!-- ===================================================================== -->
+  <div id="cart-backdrop" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 hidden opacity-0 transition-opacity duration-300"></div>
+  <aside id="cart-drawer" aria-label="Taco Order Bag" class="fixed top-0 right-0 bottom-0 w-full max-w-md bg-blush text-charcoal z-50 transform translate-x-full transition-transform duration-300 shadow-2xl border-l-4 border-crimson flex flex-col">
+    <div class="p-6 border-b-2 border-crimson flex items-center justify-between bg-white">
+      <div>
+        <span class="text-[10px] font-block uppercase tracking-[0.18em] text-crimson">VIMAN NAGAR PICKUP / TABLE</span>
+        <h3 class="font-block text-2xl text-charcoal uppercase">Your Taco Bag</h3>
+      </div>
+      <button id="close-cart-btn" type="button" aria-label="Close Order Bag" class="p-2 border-2 border-crimson text-crimson hover:bg-crimson hover:text-white">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="cart-items-list" class="flex-1 overflow-y-auto p-6 space-y-4"></div>
+
+    <div class="p-6 border-t-2 border-crimson bg-white space-y-3">
+      <div>
+        <label for="cart-notes" class="block font-block text-[10px] uppercase tracking-wider text-charcoal/70 mb-1">Spice Level / Special Instructions</label>
+        <input id="cart-notes" type="text" placeholder="e.g. Extra jalapenos, mild salsa, table #4..." class="w-full px-3 py-2 bg-blush/50 border border-crimson/40 text-xs focus:outline-none focus:border-crimson" />
+      </div>
+      <div class="flex items-center justify-between text-base font-bold pt-1">
+        <span>Estimated Subtotal</span>
+        <span id="cart-subtotal" class="font-block text-xl text-crimson">₹0</span>
+      </div>
+      <button id="whatsapp-order-btn" type="button" class="w-full py-3.5 px-5 bg-crimson hover:bg-charcoal text-white font-block text-xs tracking-[0.14em] uppercase transition-colors shadow-md flex items-center justify-center gap-2">
+        <span>Send Order via WhatsApp</span>
+      </button>
+      <a href="tel:+919001699595" class="block w-full text-center py-1.5 text-xs font-block uppercase tracking-wider text-charcoal/70 hover:text-crimson">
+        Or Call Direct: 090016 99595
+      </a>
+    </div>
+  </aside>
+
+  <!-- ===================================================================== -->
+  <!-- BOOK TABLE MODAL                                                      -->
+  <!-- ===================================================================== -->
+  <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-xs">
+    <div class="bg-blush text-charcoal w-full max-w-lg border-4 border-crimson overflow-hidden shadow-2xl">
+      <div class="p-6 sm:p-8 bg-crimson text-white flex items-center justify-between">
+        <div>
+          <span class="text-[10px] font-block uppercase tracking-[0.18em] text-marigold">VIMAN NAGAR · LANE NO. 6</span>
+          <h3 class="font-block text-2xl sm:text-3xl uppercase mt-1">Reserve Your Table</h3>
+        </div>
+        <button id="close-booking-btn" type="button" aria-label="Close Reservation Modal" class="p-2 border-2 border-white text-white hover:bg-white hover:text-crimson">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="booking-form" class="p-6 sm:p-8 space-y-4 bg-white">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="book-name" class="block font-block text-[11px] uppercase tracking-wider text-charcoal mb-1.5">Your Name</label>
+            <input id="book-name" type="text" required placeholder="e.g. Kabir Sharma" class="w-full px-3.5 py-2.5 bg-blush/50 border-2 border-crimson/40 text-sm focus:outline-none focus:border-crimson" />
+          </div>
+          <div>
+            <label for="book-phone" class="block font-block text-[11px] uppercase tracking-wider text-charcoal mb-1.5">Phone Number</label>
+            <input id="book-phone" type="tel" required placeholder="e.g. 98765 43210" class="w-full px-3.5 py-2.5 bg-blush/50 border-2 border-crimson/40 text-sm focus:outline-none focus:border-crimson" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label for="book-guests" class="block font-block text-[11px] uppercase tracking-wider text-charcoal mb-1.5">Guests</label>
+            <select id="book-guests" class="w-full px-3 py-2.5 bg-blush/50 border-2 border-crimson/40 text-sm focus:outline-none focus:border-crimson">
+              <option value="2 Guests">2 Guests</option>
+              <option value="3 Guests">3 Guests</option>
+              <option value="4 Guests" selected>4 Guests</option>
+              <option value="6 Guests">6 Guests</option>
+              <option value="8+ Group Fiesta">8+ Fiesta</option>
+            </select>
+          </div>
+          <div>
+            <label for="book-date" class="block font-block text-[11px] uppercase tracking-wider text-charcoal mb-1.5">Date</label>
+            <input id="book-date" type="date" required class="w-full px-3 py-2.5 bg-blush/50 border-2 border-crimson/40 text-sm focus:outline-none focus:border-crimson" />
+          </div>
+          <div>
+            <label for="book-time" class="block font-block text-[11px] uppercase tracking-wider text-charcoal mb-1.5">Time Slot</label>
+            <select id="book-time" class="w-full px-3 py-2.5 bg-blush/50 border-2 border-crimson/40 text-sm focus:outline-none focus:border-crimson">
+              <option value="11:30 AM (Brunch)">11:30 AM</option>
+              <option value="1:30 PM (Lunch)">1:30 PM</option>
+              <option value="5:30 PM (Evening)">5:30 PM</option>
+              <option value="8:00 PM (Dinner)" selected>8:00 PM</option>
+              <option value="9:30 PM (Late Dinner)">9:30 PM</option>
+              <option value="11:30 PM (Midnight)">11:30 PM</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="book-seating" class="block font-block text-[11px] uppercase tracking-wider text-charcoal mb-1.5">Seating Preference</label>
+          <select id="book-seating" class="w-full px-3.5 py-2.5 bg-blush/50 border-2 border-crimson/40 text-sm focus:outline-none focus:border-crimson">
+            <option value="Open-Air Courtyard">Open-Air Courtyard</option>
+            <option value="Covered Patio">Covered Patio</option>
+            <option value="Alfresco Patio (Group Fiesta)">Alfresco Patio (Group Fiesta)</option>
+          </select>
+        </div>
+
+        <button type="submit" class="w-full py-3.5 bg-crimson hover:bg-charcoal text-white font-block text-xs tracking-[0.14em] uppercase transition-colors shadow-lg">
+          Confirm Reservation via WhatsApp
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification Pill -->
+  <div id="toast-notification" role="status" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden bg-charcoal text-white px-5 py-3 border-2 border-crimson shadow-2xl text-xs font-block uppercase tracking-wider">
+    Added to your Taco Bag!
+  </div>
+
+  <!-- Application JavaScript -->
+  <script src="script.js?v=3" defer></script>
+</body>
+</html>

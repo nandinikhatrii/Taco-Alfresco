@@ -1,0 +1,210 @@
+/* Base Document Styles */
+html, body {
+  background-color: #FCE4E6;
+  color: #1C1917;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+/* Custom Red Chili Pepper Cursor (Desktop Fine Pointer Devices) */
+@media (hover: hover) and (pointer: fine) {
+  html, body, a, button, input, select, textarea, label, [role="button"] {
+    cursor: none !important;
+  }
+}
+
+#chili-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 22px;
+  height: 22px;
+  pointer-events: none;
+  z-index: 99999;
+  opacity: 0;
+  transform: translate3d(-100px, -100px, 0);
+  transition: opacity 0.18s ease;
+  will-change: transform;
+  filter: drop-shadow(0 2px 4px rgba(28, 25, 23, 0.4));
+}
+
+#chili-cursor-inner {
+  width: 100%;
+  height: 100%;
+  transform-origin: 2px 3px;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#chili-cursor.is-hovering #chili-cursor-inner {
+  transform: scale(1.2) rotate(-18deg);
+}
+
+#chili-cursor.is-clicking #chili-cursor-inner {
+  transform: scale(0.86) rotate(14deg);
+}
+
+@media (hover: none), (pointer: coarse) {
+  #chili-cursor {
+    display: none !important;
+  }
+}
+
+/* Hero 2-Second Crossfade & Ken Burns Zoom */
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(1.06);
+  transition: opacity 0.75s ease-in-out, transform 2.4s ease-out;
+  will-change: opacity, transform;
+}
+
+.hero-slide.active {
+  opacity: 1;
+  transform: scale(1);
+  z-index: 1;
+}
+
+/* Seamless Crimson Marquee Ticker */
+@keyframes marqueeScroll {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.starburst-spin {
+  display: inline-block;
+  animation: spinSlow 9s linear infinite;
+}
+
+/* Realistic Live-Action Comal Cooking Filmstrip Motion */
+@keyframes comalPanZoomA {
+  0% { transform: scale(1.02) translate3d(0%, 0%, 0); }
+  50% { transform: scale(1.16) translate3d(-3%, -2%, 0); }
+  100% { transform: scale(1.04) translate3d(2%, 1%, 0); }
+}
+
+@keyframes comalPanZoomB {
+  0% { transform: scale(1.15) translate3d(2%, -2%, 0); }
+  50% { transform: scale(1.03) translate3d(-2%, 2%, 0); }
+  100% { transform: scale(1.14) translate3d(-1%, -1%, 0); }
+}
+
+@keyframes heatShimmer {
+  0%, 100% { opacity: 0.16; }
+  50% { opacity: 0.34; }
+}
+
+.comal-clip {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.85s ease-in-out;
+  will-change: opacity, transform;
+}
+
+.comal-clip.active {
+  opacity: 1;
+  z-index: 1;
+}
+
+.comal-clip:nth-child(odd) img {
+  animation: comalPanZoomA 6s ease-in-out infinite alternate;
+}
+
+.comal-clip:nth-child(even) img {
+  animation: comalPanZoomB 6s ease-in-out infinite alternate;
+}
+
+.comal-heat-glow {
+  background: radial-gradient(circle at 50% 80%, rgba(255, 166, 0, 0.42), rgba(230, 35, 40, 0.18) 55%, transparent 80%);
+  animation: heatShimmer 2.2s ease-in-out infinite;
+}
+
+/* Cursor-Sliding Cooking Video Frame on Section 2 */
+#cooking-video-wrapper {
+  opacity: 0;
+  transform: scale(0.84) translateY(22px);
+  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+#cooking-video-wrapper.is-emerged {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+#cooking-video-card {
+  will-change: transform;
+  transition: box-shadow 0.35s ease;
+}
+
+#editorial-blush.is-tracking #cooking-video-card {
+  box-shadow: 0 26px 52px -12px rgba(230, 35, 40, 0.42), 0 10px 24px rgba(28, 25, 23, 0.24);
+}
+
+/* Red & White Checkered Tablecloth Backdrop for Layered Taco Collage */
+.checkered-red-white {
+  background-color: #FFFFFF;
+  background-image:
+    linear-gradient(45deg, #E62328 25%, transparent 25%),
+    linear-gradient(-45deg, #E62328 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #E62328 75%),
+    linear-gradient(-45deg, transparent 75%, #E62328 75%);
+  background-size: 44px 44px;
+  background-position: 0 0, 0 22px, 22px -22px, -22px 0;
+}
+
+/* Adaptive Header States */
+#main-navbar.nav-hero {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.28) 65%, transparent 100%);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.55);
+  color: #FFFFFF;
+}
+
+#main-navbar.nav-blush {
+  background-color: #FCE4E6;
+  border-bottom: 3px solid #E62328;
+  color: #E62328;
+  box-shadow: 0 4px 20px rgba(230, 35, 40, 0.08);
+}
+
+#main-navbar.nav-crimson {
+  background-color: #E62328;
+  border-bottom: 3px solid #FCE4E6;
+  color: #FFFFFF;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.16);
+}
+
+/* Scroll Reveal Utility */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.65s ease-out, transform 0.65s ease-out;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #FCE4E6; }
+::-webkit-scrollbar-thumb { background: #E62328; border-radius: 9999px; }
